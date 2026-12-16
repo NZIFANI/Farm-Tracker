@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botswana Farm Tracker V1.0 — Pitch | Ministry of Agriculture — Palapye Pilot</title>
+<style>
+*{box-sizing:border-box}body{font-family:Inter,system-ui,Arial;margin:0;background:#fff;color:#0F172A}
+header{background:#14532D;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header b{font-size:18px}.top a{background:#fff;color:#14532D;padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.hero{background:linear-gradient(160deg,#14532D,#166534 60%,#CA8A04);color:#fff;padding:56px 20px;text-align:center}
+.hero h1{font-size:42px;line-height:1.1;margin:0}.hero p{opacity:.95;font-size:18px;line-height:1.6;max-width:820px;margin:16px auto}
+.hero a{display:inline-block;background:#fff;color:#14532D;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;margin:8px 6px}
+.hero a.green{background:#CA8A04;color:#fff}
+.wrap{padding:20px}.card{background:#fff;border-radius:14px;padding:22px;border:1px solid #E2E8F0;margin-bottom:14px}
+h2{margin:0 0 10px}.card p,.card li{line-height:1.65;font-size:14px;color:#334155}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.stat{background:#14532D;color:#fff;border-radius:12px;padding:16px}.stat div{font-size:28px;font-weight:800}
+.small{font-size:13px;color:#475569}.big{font-size:22px;font-weight:800;color:#14532D}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;font-weight:800}.flow div{background:#14532D;color:#fff;padding:12px 18px;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#14532D;color:#fff;padding:9px;text-align:left}td{border-bottom:1px solid #E2E8F0;padding:9px}
+footer{text-align:center;padding:20px;color:#64748B;font-size:13px}
+.num{background:#14532D;color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;margin-right:8px}
+.badge{display:inline-block;background:#DCFCE7;color:#15803D;padding:4px 10px;border-radius:999px;font-weight:800;font-size:12px}
+</style></head><body>
+<header><div><b>🌾 Botswana Farm Tracker V1.0 — Palapye Pilot</b></div><div class="top"><a href="index.html">Open System →</a></div></header>
+<div class="hero">
+<h1>Every Seed.<br>Every Bag.<br>Every Harvest.<br>Accounted For.</h1>
+<p>Ministry → Palapye District → Extension Area → Farmer. No input is lost, no farmer is ghost, no harvest is guessed.<br><b>Received = Planted + In Store + Damaged + Missing. Always.</b></p>
+<a href="index.html">Open Live System →</a><a class="green" href="#demo">Try Demo Logins ↓</a>
+<p style="font-size:13px;opacity:.85">Presented by Ndiye I Fani • V1.0 • First Version for Ministry of Agriculture • Palapye Pilot</p>
+</div>
+<div class="wrap">
+<div class="card"><h2>❌ The Problem</h2>
+<p>Today, seeds and fertilizer leave Ministry and no one can prove where they went. A farmer says “I never got it.” District says “we sent it.” Ministry says “we dispatched it.” Paper gets lost.</p>
+<p><b>Result:</b> Ghost farmers collect twice, inputs expire in store, rainfall is reported 3 months late, and Ministry doesn’t know if subsidy worked — because harvest is never linked to seed issued.</p></div>
+
+<div class="card"><h2>✅ The Solution — Palapye Pilot</h2>
+<div class="flow"><div>Ministry<br><span style="font-size:13px;font-weight:400">National Store</span></div><span>→</span><div>Palapye District<br><span style="font-size:13px;font-weight:400">District Store</span></div><span>→</span><div>Palapye Central / Farmer<br><span style="font-size:13px;font-weight:400">Field</span></div></div>
+<p style="margin-top:14px"><b>1. Ministry → Palapye:</b> Approved by Authorizing Officer. Qty LOCKED.<br>
+<b>2. Palapye → Farmer:</b> Live Issue, farmer confirms. Partial allowed, total NEVER exceeds requested.<br>
+<b>3. Receive:</b> One Dispatch = One Receive. Good + Damaged + Missing MUST = Dispatched, or BLOCKED.<br>
+<b>4. Rainfall + Harvest:</b> Rainfall logged daily in Palapye, Harvest logged per farmer. Yield = Harvest ÷ Hectares.</p></div>
+
+<div class="grid">
+<div class="stat"><span>Seed In Stock (Demo)</span><div>4,850 kg</div></div>
+<div class="stat" style="background:#CA8A04"><span>Fertilizer In Stock</span><div>2,300 kg</div></div>
+<div class="stat" style="background:#991B1B"><span>Rainfall This Season — Palapye</span><div>312 mm</div></div>
+</div>
+
+<div class="card"><h2><span class="num">1</span> Seeds + Fertilizer — Live Issue <span class="badge">CORE</span></h2>
+<p><b>Live Issue = for 1 farmer, for 1 input, right now.</b> Officer issues 10kg Maize Seed to Farmer F-1023 in Palapye → Stock drops instantly.</p>
+<p class="big">Example: 50kg Maize Seed → Farmer plants 2ha in Palapye → Harvests 1,800kg = 900kg/ha ✅</p>
+<p>Duplicate Farmer ID / Omang BLOCKED. Expired seed cannot be issued — FEFO alert if ≤30 days to expiry.</p></div>
+
+<div class="card"><h2><span class="num">2</span> Rainfall — Daily, Palapye</h2>
+<p>Extension Officer logs rainfall daily: Date locked to Today, mm, Station e.g. Palapye Central. System totals This Week / Month / Season vs Last Season.</p>
+<p><b>Ministry sees live:</b> Palapye 12mm, Mahalapye 0mm — and can trigger drought response in 14 days with no rain, not 3 months later.</p></div>
+
+<div class="card"><h2><span class="num">3</span> Planting + Harvest — Did Subsidy Work in Palapye?</h2>
+<p>Planting: Crop, Hectares, Date, Seed Used. Harvest: Kg harvested, Date.</p>
+<p><b>Formula:</b> Yield per Hectare = Harvest ÷ Hectares. If Yield = 0 but seed was taken, row flags RED in Audit.</p>
+<p>This is how Ministry proves ISPAAD / subsidy worked in Palapye — with numbers, not stories.</p></div>
+
+<div class="card"><h2>🔒 Who Sees What</h2>
+<table><tr><th>Role</th><th>SEES</th><th>Can ISSUE</th><th>Can RECEIVE</th></tr>
+<tr><td><b>Farmer — Palapye</b></td><td>ONLY own record</td><td>❌ Never</td><td>✅ Only TO self</td></tr>
+<tr><td><b>Extension Officer — Palapye Central</b></td><td>Own Extension Area</td><td>✅ Only Area → Farmer</td><td>✅ Only TO Area</td></tr>
+<tr><td><b>District — Palapye</b></td><td>Palapye + All Areas</td><td>✅ Only District → Area</td><td>✅ Only TO District</td></tr>
+<tr><td><b>Ministry</b></td><td>ALL</td><td>✅ Only Ministry → District</td><td>❌ Never</td></tr>
+</table></div>
+
+<div class="card" id="demo"><h2>🔑 Try It Live — Demo Logins — Palapye</h2>
+<table><tr><th>Role</th><th>Username</th><th>Password</th><th>Try This</th></tr>
+<tr><td>Ministry</td><td>ministry</td><td>min123</td><td>Dispatch APPROVED requests only</td></tr>
+<tr><td>District Palapye</td><td>district@palapye</td><td>dist123</td><td>Approve farmer requests, Issue to farmers</td></tr>
+<tr><td>Extension Officer — Palapye Central</td><td>ext1</td><td>ext123</td><td>Log Rainfall, Log Planting / Harvest</td></tr>
+<tr><td>Farmer — Palapye</td><td>farmer1</td><td>farm123</td><td>Request inputs, Confirm Receive</td></tr>
+<tr><td>Authorizing Officer</td><td>officer1</td><td>off123</td><td>Approve Ministry → District requests</td></tr>
+</table>
+<p style="text-align:center;margin-top:16px"><a href="index.html" style="display:inline-block;background:#14532D;color:#fff;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none">Open System →</a></p>
+<p class="small" style="text-align:center"><b>Best demo:</b> Farmer → Request 10kg Maize → Palapye District → Approve → District → Dispatch → Farmer → Receive Good 10 = 10 → Officer → Log Rainfall 12mm in Palapye → Officer → Log Harvest 1,800kg → See Yield 900kg/ha</p></div>
+
+<div class="card"><h2>🚀 Ready for LIVE</h2>
+<p><b>Ask:</b> Approve V1.0 for Ministry pilot → Palapye District + Palapye Central Extension Area → Then roll out nationally.</p></div>
+</div>
+<footer>Botswana Farm Tracker • Ministry → Palapye District → Farmer • V1.0 • Presented by Ndiye I Fani</footer>
+</body></html>
