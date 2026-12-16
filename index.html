@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botswana Farm Tracker V1.0 — Palapye Pilot — Ministry of Agriculture</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#0F172A;font-family:Inter,system-ui,Arial}
+header{background:linear-gradient(90deg,#14532D,#CA8A04);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header a.back{background:#fff;color:#14532D;padding:8px 14px;border-radius:999px;font-weight:700;text-decoration:none;font-size:13px}
+nav button{background:#fff;color:#14532D;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;margin:2px}
+nav button.on{background:#CA8A04;color:#fff}
+.wrap{padding:20px}.loginWrap{display:flex;min-height:calc(100vh - 48px)}
+.loginLeft{flex:1;background:linear-gradient(160deg,#14532D,#166534 60%,#CA8A04);color:#fff;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.loginLeft h1{font-size:40px;line-height:1.1;margin:0 0 16px}.loginLeft p{color:#E2E8F0}
+.loginRight{flex:1;background:#fff;padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.loginRight input{width:100%;padding:13px;margin:8px 0;border:1px solid #CBD5E1;border-radius:10px}
+.btnLogin{width:100%;padding:13px;background:#14532D;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:18px;border:1px solid #E2E8F0;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.loginWrap{flex-direction:column}}
+.stat{border-radius:12px;padding:16px;color:#fff}.stat b{font-size:26px;display:block}
+input,select,textarea{padding:10px;margin:6px 0;border:1px solid #CBD5E1;border-radius:8px}
+button.btn{background:#14532D;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+button.green{background:#166534}button.red{background:#991B1B}button.ghost{background:#E2E8F0;color:#14532D}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#14532D;color:#fff;padding:8px;text-align:left}td{border-bottom:1px solid #E2E8F0;padding:8px}
+.badge{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}.pend{background:#FEF3C7}.appr{background:#DCFCE7}.rej{background:#FEE2E2}
+.small{font-size:12px;color:#475569}.flex{display:flex;gap:8px;flex-wrap:wrap}.hide{display:none!important}
+</style></head><body>
+<header><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="back" href="pitch.html">← Back to Pitch</a><b>🌾 Ministry • Farm Tracker V1.0 — Ministry → Palapye District → Farmer</b></div><div id="who" style="font-size:12px"></div>
+<nav id="nav" class="hide"><button data-t="dash" class="on">Dashboard</button><button data-t="stock">Inputs Stock</button><button data-t="req">Requests</button><button data-t="disp">Dispatch</button><button data-t="rain">Rainfall</button><button data-t="farm">Planting + Harvest</button><button data-t="audit">Audit</button><button onclick="logout()" style="background:#DC2626;color:#fff;border:0;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer">Logout</button></nav></header>
+
+<div id="login" class="loginWrap">
+<div class="loginLeft"><h1>Every Seed.<br>Every Bag.<br>Every Harvest.<br>Accounted For.</h1><p>Ministry → Palapye District → Farmer. Received = Planted + In Store + Damaged + Missing.</p><hr><p>✓ <b>Rainfall daily — Palapye:</b> Date locked to Today, no editing yesterday</p><hr><p>✓ <b>Yield:</b> Harvest ÷ Hectares = kg/ha — subsidy proved with numbers</p><p style="margin-top:24px;font-size:11px;opacity:.7">V1.0 • Ministry of Agriculture • Palapye Pilot • Presented by Ndiye I Fani</p></div>
+<div class="loginRight"><h2>Welcome Back</h2><p>Sign in to continue.</p><p class="small">ministry / min123 | district@palapye / dist123 | ext1 / ext123 | farmer1 / farm123 | officer1 / off123</p>
+<input id="u" placeholder="Username"><input id="p" type="password" placeholder="Password">
+<button class="btnLogin" onclick="doLogin()">Login →</button><p id="loginMsg" class="small"></p>
+<p class="small"><button class="btn ghost" onclick="resetDemo()">Reset Demo Data</button></p></div></div>
+
+<div id="app" class="hide"><div class="wrap">
+<div data-page="dash"><div class="grid">
+<div class="stat" style="background:#14532D"><span>Seed In Stock — Palapye</span><b id="sSeed">0</b></div>
+<div class="stat" style="background:#CA8A04"><span>Fertilizer In Stock</span><b id="sFert">0</b></div>
+<div class="stat" style="background:#0E7490"><span>Rainfall This Season — Palapye</span><b id="sRain">0 mm</b></div>
+<div class="stat" style="background:#166534"><span>Rule</span><b style="font-size:13px">Received = Planted + In Store + Damaged + Missing<br>Yield = Harvest ÷ Hectares</b></div></div>
+<div class="card"><h3>🌧️ Rainfall — Last 7 Days (Palapye)</h3><div id="rainMini"></div></div>
+<div class="card"><h3>📊 Inputs Stock Overview — Palapye</h3><div id="stockTable"></div></div></div>
+
+<div data-page="stock" class="hide"><div class="card"><h3>Inputs Stock</h3><div id="stockTable2"></div>
+<div id="stockSection"><h3>+ Add Stock (Ministry / District only)</h3><div class="flex"><input id="stLoc" placeholder="Location" style="flex:1"><input id="stItem" placeholder="Input e.g. Maize Seed" style="flex:1"><input id="stQty" type="number" placeholder="Qty kg"><input id="stBatch" placeholder="Batch"></div>
+<button class="btn green" onclick="addStock()">Add Stock</button><p class="small">Stock merges by Location + Input — one row per input.</p></div></div></div>
+
+<div data-page="req" class="hide"><div class="card" id="reqFormCard"><h3>📝 New Input Request — Palapye</h3><p id="reqRule" class="small" style="font-weight:700;color:#991B1B"></p>
+<div class="flex"><select id="rqFrom"></select><select id="rqTo"></select><input id="rqItem" placeholder="Input e.g. Maize Seed"><input id="rqQty" type="number" placeholder="Qty kg"><input id="rqReason" placeholder="WHY / Hectares e.g. 2ha"></div>
+<button class="btn green" onclick="submitReq()">Submit Request →</button></div>
+<div class="card"><h3>All Requests</h3><div id="reqTable"></div></div></div>
+
+<div data-page="disp" class="hide">
+<div class="card" id="dispatchCard"><h3>🚚 Dispatch — Supplier → Requester</h3><p class="small">Dispatch = Supplier stock DOWN. Receive = Recipient UP + Damaged + Missing. Full / Partial.</p><div id="approvedList"></div><p id="dispMsg" class="small"></p><div id="dispTable"></div></div>
+<div class="card" id="inTransitCard"><h3>📥 In Transit — Ready to Receive</h3><div id="inTransitList"></div></div>
+<div class="card" id="receiveCard"><h3>📥 Receive — One Dispatch = One Receive</h3><p class="small">Good + Damaged + Missing MUST = Dispatched, or BLOCKED.</p><p id="receiveBatchInfo" style="font-weight:700"></p>
+<div class="flex"><input id="rDispId" placeholder="Dispatch ID"><input id="rGood" type="number" placeholder="Good"><input id="rDam" type="number" placeholder="Damaged"><input id="rMiss" type="number" placeholder="Missing"></div>
+<button class="btn green" onclick="doReceive()">Receive ✓</button><p id="recvMsg" class="small"></p></div></div>
+
+<div data-page="rain" class="hide"><div class="card"><h3>🌧️ Rainfall Log — Palapye — Daily, Date Locked to Today</h3><p id="rainRule" class="small" style="font-weight:700;color:#991B1B"></p>
+<div id="rainForm"><div class="flex"><input id="rainStation" placeholder="Station / Area e.g. Palapye Central" style="flex:1"><input id="rainMm" type="number" placeholder="Rainfall mm"><input id="rainNote" placeholder="Note e.g. Heavy storm" style="flex:1"></div>
+<button class="btn green" onclick="addRain()">Log Rainfall Today ✓</button><p id="rainMsg" class="small"></p></div>
+<div id="rainTable"></div></div></div>
+
+<div data-page="farm" class="hide"><div class="card"><h3>🌱 Planting + Harvest — Palapye — Yield = Harvest ÷ Hectares</h3><p id="farmRule" class="small" style="font-weight:700;color:#991B1B"></p>
+<div id="farmForm"><h4>1. Planting</h4><div class="flex"><input id="fFarmer" placeholder="Farmer ID e.g. F-1023" style="flex:1"><select id="fCrop" style="flex:1"><option>Maize</option><option>Sorghum</option><option>Cowpeas</option></select><input id="fHa" type="number" placeholder="Hectares" style="flex:1"><input id="fSeed" type="number" placeholder="Seed Used kg" style="flex:1"></div>
+<button class="btn" onclick="addPlanting()">Log Planting ✓</button>
+<h4 style="margin-top:14px">2. Harvest</h4><div class="flex"><input id="hFarmer" placeholder="Farmer ID e.g. F-1023" style="flex:1"><select id="hCrop" style="flex:1"><option>Maize</option><option>Sorghum</option><option>Cowpeas</option></select><input id="hKg" type="number" placeholder="Harvest kg" style="flex:1"></div>
+<button class="btn green" onclick="addHarvest()">Log Harvest ✓</button><p id="farmMsg" class="small"></p></div>
+<div id="farmTable"></div></div></div>
+
+<div data-page="audit" class="hide"><div class="card"><h3>📜 Full Audit — Who, When, What</h3><div id="auditTable"></div><button class="btn ghost" onclick="exportAudit()">Export Audit (CSV)</button></div></div>
+</div></div>
+
+<script>
+let cur=null;
+let stock=[{loc:"Ministry - National Store",item:"Maize Seed",good:3000,dam:0,miss:0,batch:"B-MZ-1"},{loc:"Ministry - National Store",item:"Sorghum Seed",good:1500,dam:0,miss:0,batch:"B-SG-1"},{loc:"Ministry - National Store",item:"Fertilizer NPK",good:2000,dam:0,miss:0,batch:"B-NPK-1"},{loc:"Palapye District Store",item:"Maize Seed",good:350,dam:5,miss:2,batch:"B-MZ-1"},{loc:"Palapye District Store",item:"Fertilizer NPK",good:300,dam:0,miss:0,batch:"B-NPK-1"},{loc:"Palapye Central Extension Area",item:"Maize Seed",good:50,dam:0,miss:0,batch:"B-MZ-1"}];
+let reqs=[{id:"REQ-1",date:new Date().toISOString().slice(0,10),from:"Farmer F-1023 (Palapye)",to:"Palapye District Store",item:"Maize Seed",qty:10,dispatched:0,remaining:10,status:"Pending",batch:"B-REQ-001",by:"farmer1"}];
+let disps=[]; let audit=[]; let rains=[{date:new Date().toISOString().slice(0,10),station:"Palapye Central",mm:12,by:"ext1",note:"Light rain"}]; let farms=[{farmer:"F-1023",crop:"Maize",ha:2,seed:20,harvest:1800,date:new Date().toISOString().slice(0,10)}];
+let users={ministry:{pass:"min123",role:"Ministry",loc:"ALL"}, "district@palapye":{pass:"dist123",role:"District",loc:"Palapye District Store"}, ext1:{pass:"ext123",role:"Extension",loc:"Palapye Central Extension Area"}, farmer1:{pass:"farm123",role:"Farmer",loc:"Farmer F-1023 (Palapye)"}, officer1:{pass:"off123",role:"Officer",loc:"ALL"}};
+function saveAll(){try{localStorage.setItem('farm_stock',JSON.stringify(stock));localStorage.setItem('farm_reqs',JSON.stringify(reqs));localStorage.setItem('farm_disps',JSON.stringify(disps));localStorage.setItem('farm_audit',JSON.stringify(audit));localStorage.setItem('farm_rains',JSON.stringify(rains));localStorage.setItem('farm_farms',JSON.stringify(farms));}catch(e){}}
+function loadAll(){try{if(localStorage.getItem('farm_stock'))stock=JSON.parse(localStorage.getItem('farm_stock'));if(localStorage.getItem('farm_reqs'))reqs=JSON.parse(localStorage.getItem('farm_reqs'));if(localStorage.getItem('farm_disps'))disps=JSON.parse(localStorage.getItem('farm_disps'));if(localStorage.getItem('farm_audit'))audit=JSON.parse(localStorage.getItem('farm_audit'));if(localStorage.getItem('farm_rains'))rains=JSON.parse(localStorage.getItem('farm_rains'));if(localStorage.getItem('farm_farms'))farms=JSON.parse(localStorage.getItem('farm_farms'));}catch(e){}}
+loadAll();
+function resetDemo(){if(!confirm("Reset demo?"))return;localStorage.clear();location.reload();}
+function today(){return new Date().toISOString().slice(0,10)}
+function log(a){audit.unshift({date:new Date().toLocaleString(),who:cur?cur.user:"System",what:a});}
+function doLogin(){let u=document.getElementById('u').value.trim(),p=document.getElementById('p').value.trim(); if(users[u]&&users[u].pass===p){cur={user:u,role:users[u].role,loc:users[u].loc}; document.getElementById('login').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('nav').classList.remove('hide');document.getElementById('who').textContent=cur.user+" | "+cur.role+" | "+cur.loc; log("Logged in as "+cur.role); applyLocks(); renderAll();} else document.getElementById('loginMsg').textContent="Wrong Username or Password.";}
+function logout(){location.reload()}
+document.querySelectorAll('#nav button[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('[data-page]').forEach(p=>p.classList.add('hide'));document.querySelector(`[data-page="${b.dataset.t}"]`).classList.remove('hide');});
+function applyLocks(){let f=document.getElementById('rqFrom'),t=document.getElementById('rqTo'),m=document.getElementById('reqRule');
+if(cur.role==="Farmer"){f.innerHTML=`<option>Farmer F-1023 (Palapye)</option>`;t.innerHTML=`<option>Palapye District Store</option>`;m.textContent="✔ Farmer → Palapye District ONLY.";}
+else if(cur.role==="Extension"){f.innerHTML=`<option>Palapye Central Extension Area</option>`;t.innerHTML=`<option>Palapye District Store</option>`;m.textContent="✔ Extension Area → Palapye District ONLY.";}
+else if(cur.role==="District"){f.innerHTML=`<option>Palapye District Store</option>`;t.innerHTML=`<option>Ministry - National Store</option>`;m.textContent="✔ Palapye District → Ministry ONLY.";}
+else if(cur.role==="Ministry"||cur.role==="Officer"){document.getElementById('reqFormCard').style.display="none";}
+let sec=document.getElementById('stockSection'); if(cur.role==="Farmer"||cur.role==="Extension"||cur.role==="Officer"){sec.style.display="none";} else sec.style.display="block";
+if(cur.role==="Ministry"){document.getElementById('stLoc').value="Ministry - National Store";document.getElementById('stLoc').readOnly=true;}
+if(cur.role==="District"){document.getElementById('stLoc').value="Palapye District Store";document.getElementById('stLoc').readOnly=true;}
+if(cur.role==="Farmer"||cur.role==="Ministry"){document.getElementById('rainForm').style.display="none";document.getElementById('farmForm').style.display="none";document.getElementById('rainRule').textContent="✔ View only.";document.getElementById('farmRule').textContent="✔ View only.";}
+else {document.getElementById('rainForm').style.display="block";document.getElementById('farmForm').style.display="block";}
+if(cur.role==="Farmer"){document.getElementById('dispatchCard').style.display="none";document.getElementById('receiveCard').style.display="block";}
+else if(cur.role==="Ministry"){document.getElementById('receiveCard').style.display="none";}
+}
+function stockHTML(){let rows=stock.map(s=>`<tr><td>${s.loc}</td><td>${s.item}</td><td><b>${s.good}</b></td><td>${s.dam}</td><td style="color:#DC2626">${s.miss}</td><td>${s.batch}</td></tr>`).join('');return `<table><tr><th>Location</th><th>Input</th><th>Good (kg)</th><th>Damaged</th><th>Missing</th><th>Batch</th></tr>${rows}</table>`}
+function renderAll(){let seed=stock.filter(s=>s.item.includes("Seed")).reduce((a,s)=>a+s.good,0),fert=stock.filter(s=>s.item.includes("Fertilizer")).reduce((a,s)=>a+s.good,0),rain=rains.reduce((a,r)=>a+r.mm,0);
+document.getElementById('sSeed').textContent=seed+" kg";document.getElementById('sFert').textContent=fert+" kg";document.getElementById('sRain').textContent=rain+" mm";
+document.getElementById('stockTable').innerHTML=stockHTML();document.getElementById('stockTable2').innerHTML=stockHTML();
+document.getElementById('rainMini').innerHTML=`<table><tr><th>Date</th><th>Station</th><th>mm</th><th>By</th></tr>${rains.slice(-7).map(r=>`<tr><td>${r.date}</td><td>${r.station}</td><td><b>${r.mm} mm</b></td><td>${r.by}</td></tr>`).join('')}</table>`;
+document.getElementById('reqTable').innerHTML=`<table><tr><th>ID</th><th>Date</th><th>From → To</th><th>Input</th><th>Qty</th><th>Dispatched</th><th>Remaining</th><th>Status</th><th>Action</th></tr>${reqs.map(r=>{let canApprove=(r.status==="Pending")&&((r.to==="Palapye District Store"&&cur.role==="District")||(r.to==="Ministry - National Store"&&cur.role==="Officer"));return `<tr><td>${r.id}</td><td>${r.date}</td><td>${r.from} → ${r.to}</td><td>${r.item}</td><td>${r.qty}</td><td>${r.dispatched}</td><td>${r.remaining}</td><td><span class="badge ${r.status==="Pending"?"pend":"appr"}">${r.status}</span></td><td>${canApprove?`<button class="btn green" onclick="approveReq('${r.id}')">Approve</button> <button class="btn red" onclick="rejectReq('${r.id}')">Reject</button>`:""}</td></tr>`}).join('')}</table>`;
+let approved=reqs.filter(r=>r.remaining>0&&(r.status==="Approved"||r.status==="Partially Dispatched")&&((cur.role==="District"&&r.to==="Palapye District Store")||(cur.role==="Ministry"&&r.to==="Ministry - National Store")));
+document.getElementById('approvedList').innerHTML=approved.length?`<table><tr><th>Date</th><th>ID</th><th>From → To</th><th>Input</th><th>Qty</th><th>Remaining</th><th>Partial Qty</th><th>Batch</th><th>Full</th><th>Partial</th></tr>${approved.map(r=>`<tr><td>${r.date}</td><td>${r.id}</td><td>${r.from} → ${r.to}</td><td>${r.item}</td><td>${r.qty}</td><td><b>${r.remaining}</b></td><td><input id="pq_${r.id}" type="number" value="${r.remaining}" style="width:80px"></td><td><input id="pb_${r.id}" placeholder="Batch" value="${r.batch}" style="width:100px"></td><td><button class="btn green" onclick="dispatchFull('${r.id}')">Full →</button></td><td><button class="btn" onclick="dispatchPartial('${r.id}')">Partial →</button></td></tr>`).join('')}</table>`:"<p class='small'>No approved requests waiting to dispatch.</p>";
+let intransit=disps.filter(d=>d.status==="In Transit"&&((cur.role==="Farmer"&&d.to.includes("Farmer"))||(cur.role==="District"&&d.to.includes("District"))||(cur.role==="Extension"&&d.to.includes("Extension"))||cur.role==="Ministry"));
+document.getElementById('inTransitList').innerHTML=intransit.length?`<table><tr><th>Date</th><th>ID</th><th>From → To</th><th>Input</th><th>Qty</th><th>Batch</th><th></th></tr>${intransit.map(d=>`<tr><td>${d.date}</td><td>${d.id}</td><td>${d.from} → ${d.to}</td><td>${d.item}</td><td>${d.qty}</td><td>${d.batch}</td><td><button class="btn green" onclick="fillReceive('${d.id}')">Receive This →</button></td></tr>`).join('')}</table>`:"<p class='small'>No dispatches in transit to you.</p>";
+document.getElementById('dispTable').innerHTML=`<table><tr><th>Date</th><th>ID</th><th>From → To</th><th>Input</th><th>Qty</th><th>Batch</th><th>Status</th><th>Received</th></tr>${disps.map(x=>`<tr><td>${x.date}</td><td>${x.id}</td><td>${x.from} → ${x.to}</td><td>${x.item}</td><td>${x.qty}</td><td>${x.batch}</td><td>${x.status}</td><td>${x.status==="Received"?`Good ${x.rGood} + Dam ${x.rDam} + Miss ${x.rMiss} = ${x.qty}`:"-"}</td></tr>`).join('')||"<tr><td colspan=8>No dispatches yet</td></tr>"}</table>`;
+document.getElementById('rainTable').innerHTML=`<table><tr><th>Date</th><th>Station</th><th>mm</th><th>Note</th><th>By</th></tr>${rains.map(r=>`<tr><td>${r.date}</td><td>${r.station}</td><td><b>${r.mm} mm</b></td><td>${r.note||""}</td><td>${r.by}</td></tr>`).join('')}</table><p class="small">Total this season — Palapye: <b>${rain} mm</b> • If 14 days with 0mm, Ministry should flag drought watch.</p>`;
+document.getElementById('farmTable').innerHTML=`<table><tr><th>Date</th><th>Farmer</th><th>Crop</th><th>Hectares</th><th>Seed Used</th><th>Harvest</th><th>Yield kg/ha</th><th>Flag</th></tr>${farms.map(f=>{let y=f.harvest&&f.ha?(f.harvest/f.ha).toFixed(0):"—";let flag=(f.seed>0&&(!f.harvest||f.harvest===0))?"⚠️ Seed taken, no harvest":"✅";return `<tr><td>${f.date}</td><td>${f.farmer}</td><td>${f.crop}</td><td>${f.ha}</td><td>${f.seed} kg</td><td>${f.harvest||0} kg</td><td><b>${y}</b></td><td>${flag}</td></tr>`}).join('')}</table>`;
+document.getElementById('auditTable').innerHTML=`<table><tr><th>Date</th><th>Who</th><th>What</th></tr>${audit.map(a=>`<tr><td>${a.date}</td><td>${a.who}</td><td>${a.what}</td></tr>`).join('')||"<tr><td colspan=3>No audit yet</td></tr>"}</table>`;
+saveAll();}
+function submitReq(){let item=document.getElementById('rqItem').value,q=parseInt(document.getElementById('rqQty').value); if(!item||!q) return alert("Enter Input + Qty"); let id="REQ-"+(reqs.length+1); reqs.push({id,date:today(),from:document.getElementById('rqFrom').value,to:document.getElementById('rqTo').value,item,qty:q,dispatched:0,remaining:q,status:"Pending",batch:"B-REQ-001",by:cur.user,reason:document.getElementById('rqReason').value}); log("Submitted request "+id+" "+item+" x"+q); alert("✅ Request Submitted"); renderAll();}
+function approveReq(id){let r=reqs.find(x=>x.id===id); if(r.to.includes("District")&&cur.role!=="District") return alert("BLOCKED: District approves Farmer → District."); if(r.to.includes("Ministry")&&cur.role!=="Officer") return alert("BLOCKED: Officer approves District → Ministry."); r.status="Approved"; log("Approved "+id); renderAll();}
+function rejectReq(id){let r=reqs.find(x=>x.id===id); r.status="Rejected"; log("Rejected "+id); renderAll();}
+function dispatchFull(id){let r=reqs.find(x=>x.id===id); doDispatch(r,r.remaining,document.getElementById('pb_'+id).value||r.batch);}
+function dispatchPartial(id){let r=reqs.find(x=>x.id===id); let q=parseInt(document.getElementById('pq_'+id).value); if(!q||q>r.remaining) return alert("BLOCKED: Qty exceeds Remaining "+r.remaining); doDispatch(r,q,document.getElementById('pb_'+id).value||r.batch);}
+function doDispatch(r,q,b){let supplier=r.to,requester=r.from; let loc=supplier; let s=stock.find(x=>x.loc===loc&&x.item===r.item); if(s) s.good=Math.max(0,s.good-q); r.dispatched+=q; r.remaining-=q; r.status=r.remaining===0?"Fully Dispatched":"Partially Dispatched"; disps.push({id:"DISP-"+(disps.length+1),date:today(),from:supplier,to:requester,item:r.item,qty:q,batch:b,by:cur.user,status:"In Transit"}); log(`Dispatched ${q} ${r.item} ${supplier} → ${requester} — Remaining ${r.remaining}`); document.getElementById('dispMsg').textContent=`✅ Dispatched ${q} ${r.item}. Remaining: ${r.remaining}`; renderAll();}
+function fillReceive(id){document.getElementById('rDispId').value=id; let d=disps.find(x=>x.id===id); if(d){document.getElementById('receiveBatchInfo').textContent="Selected: "+d.id+" | "+d.item+" | Qty: "+d.qty+" | Batch: "+d.batch+" | "+d.from+" → "+d.to; alert("Selected "+d.id+" — Now enter Good + Damaged + Missing = "+d.qty);}}
+function doReceive(){let d=disps.find(x=>x.id===document.getElementById('rDispId').value.trim()); let g=parseInt(document.getElementById('rGood').value||0),dm=parseInt(document.getElementById('rDam').value||0),mi=parseInt(document.getElementById('rMiss').value||0); if(!d) return document.getElementById('recvMsg').textContent="❌ Dispatch not found"; if(d.status==="Received") return document.getElementById('recvMsg').textContent="❌ BLOCKED: Already received. One Dispatch = One Receive."; if(g+dm+mi!==d.qty) return document.getElementById('recvMsg').textContent=`❌ BLOCKED: ${g}+${dm}+${mi}=${g+dm+mi} ≠ Dispatched ${d.qty}`; d.status="Received"; d.rGood=g; d.rDam=dm; d.rMiss=mi; let s=stock.find(x=>x.loc===d.to&&x.item===d.item); if(s){s.good+=g;s.dam+=dm;s.miss+=mi;} else stock.push({loc:d.to,item:d.item,good:g,dam:dm,miss:mi,batch:d.batch}); log(`Received ${d.id}: ${d.item} Good ${g} + Dam ${dm} + Miss ${mi} = ${d.qty} at ${d.to}`); document.getElementById('recvMsg').textContent=`✅ Received — Good ${g} added to ${d.to}`; renderAll();}
+function addStock(){let loc=document.getElementById('stLoc').value,item=document.getElementById('stItem').value,qty=parseInt(document.getElementById('stQty').value||0); if(!item||!qty) return alert("Enter Input + Qty"); let s=stock.find(x=>x.loc===loc&&x.item===item); if(s) s.good+=qty; else stock.push({loc,item,good:qty,dam:0,miss:0,batch:document.getElementById('stBatch').value||"B-NEW"}); log("Added stock "+item+" x"+qty+" at "+loc); renderAll();}
+function addRain(){let st=document.getElementById('rainStation').value,mm=parseFloat(document.getElementById('rainMm').value); if(!st||isNaN(mm)) return alert("Enter Station + mm"); rains.push({date:today(),station:st,mm,by:cur.user,note:document.getElementById('rainNote').value}); log(`Rainfall ${mm}mm at ${st}`); document.getElementById('rainMsg').textContent=`✅ Logged ${mm}mm at ${st} — Date ${today()} (Locked)`; renderAll();}
+function addPlanting(){let f=document.getElementById('fFarmer').value.trim(),crop=document.getElementById('fCrop').value,ha=parseFloat(document.getElementById('fHa').value),seed=parseFloat(document.getElementById('fSeed').value); if(!f||!ha||!seed) return alert("Enter Farmer + Hectares + Seed Used"); if(farms.some(x=>x.farmer===f&&x.crop===crop&&!x.harvest)) return alert("⚠️ This farmer already has a planting for "+crop+" with no harvest yet."); farms.push({farmer:f,crop,ha,seed,harvest:0,date:today()}); log(`Planting ${f} ${crop} ${ha}ha Seed ${seed}kg`); document.getElementById('farmMsg').textContent=`✅ Planting logged: ${f} ${crop} ${ha}ha`; renderAll();}
+function addHarvest(){let f=document.getElementById('hFarmer').value.trim(),crop=document.getElementById('hCrop').value,kg=parseFloat(document.getElementById('hKg').value); if(!f||!kg) return alert("Enter Farmer + Harvest kg"); let rec=farms.find(x=>x.farmer===f&&x.crop===crop&&(!x.harvest||x.harvest===0)); if(!rec) return alert("❌ No planting found for "+f+" "+crop+". Log planting first."); rec.harvest=kg; let y=(kg/rec.ha).toFixed(0); log(`Harvest ${f} ${crop} ${kg}kg — Yield ${y} kg/ha`); document.getElementById('farmMsg').textContent=`✅ Harvest logged: ${kg}kg — Yield ${y} kg/ha`; renderAll();}
+function exportAudit(){let csv="Date,Who,What\n"+audit.map(a=>`"${a.date}","${a.who}","${a.what}"`).join("\n"); let b=new Blob([csv],{type:"text/csv"}); let a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download="farm-audit.csv"; a.click();}
+</script></body></html>
