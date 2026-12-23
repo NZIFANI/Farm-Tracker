@@ -23,60 +23,67 @@ footer{text-align:center;padding:20px;color:#64748B;font-size:13px}
 <header><div><b>🌾 Botswana Farm Tracker V1.0 — Palapye Pilot</b></div><div class="top"><a href="index.html">Open System →</a></div></header>
 <div class="hero">
 <h1>Every Seed.<br>Every Bag.<br>Every Harvest.<br>Accounted For.</h1>
-<p>Ministry → Palapye District → Extension Area → Farmer. No input is lost, no farmer is ghost, no harvest is guessed.<br><b>Received = Planted + In Store + Damaged + Missing. Always.</b></p>
+<p>Ministry → Palapye District → Farmer. No input is lost, no farmer is ghost, no harvest is guessed.<br><b>Received = Planted + In Store + Damaged + Missing. Always.</b></p>
 <a href="index.html">Open Live System →</a><a class="green" href="#demo">Try Demo Logins ↓</a>
 <p style="font-size:13px;opacity:.85">Presented by Ndiye I Fani • V1.0 • First Version for Ministry of Agriculture • Palapye Pilot</p>
 </div>
 <div class="wrap">
 <div class="card"><h2>❌ The Problem</h2>
 <p>Today, seeds and fertilizer leave Ministry and no one can prove where they went. A farmer says “I never got it.” District says “we sent it.” Ministry says “we dispatched it.” Paper gets lost.</p>
-<p><b>Result:</b> Ghost farmers collect twice, inputs expire in store, rainfall is reported 3 months late, and Ministry doesn’t know if subsidy worked — because harvest is never linked to seed issued.</p></div>
+<p><b>Result:</b> Inputs expire in store, rainfall is reported late, and Ministry doesn’t know if subsidy worked — because harvest is never linked to seed issued.</p></div>
 
 <div class="card"><h2>✅ The Solution — Palapye Pilot</h2>
-<div class="flow"><div>Ministry<br><span style="font-size:13px;font-weight:400">National Store</span></div><span>→</span><div>Palapye District<br><span style="font-size:13px;font-weight:400">District Store</span></div><span>→</span><div>Palapye Central / Farmer<br><span style="font-size:13px;font-weight:400">Field</span></div></div>
-<p style="margin-top:14px"><b>1. Ministry → Palapye:</b> Approved by Authorizing Officer. Qty LOCKED.<br>
-<b>2. Palapye → Farmer:</b> Live Issue, farmer confirms. Partial allowed, total NEVER exceeds requested.<br>
-<b>3. Receive:</b> One Dispatch = One Receive. Good + Damaged + Missing MUST = Dispatched, or BLOCKED.<br>
-<b>4. Rainfall + Harvest:</b> Rainfall logged daily in Palapye, Harvest logged per farmer. Yield = Harvest ÷ Hectares.</p></div>
+<div class="flow"><div>Ministry<br><span style="font-size:13px;font-weight:400">National Store</span></div><span>→</span><div>Palapye District<br><span style="font-size:13px;font-weight:400">District Store</span></div><span>→</span><div>Farmer<br><span style="font-size:13px;font-weight:400">Palapye</span></div></div>
+<p style="margin-top:14px"><b>1. Request:</b> Farmer → Palapye District Store. District → Ministry - National Store. Requester and Supplier are LOCKED by role, cannot be changed. Ministry does not submit requests.<br>
+<b>2. Approve / Authorize:</b> District approves Farmer → District. Authorizing Officer authorizes District → Ministry. No dispatch before this.<br>
+<b>3. Dispatch:</b> Supplier dispatches by typing a unique Batch No. Full or Partial. Total dispatched NEVER exceeds requested. Expired batch BLOCKED. Batch already used BLOCKED.<br>
+<b>4. Receive:</b> One Dispatch = One Receive. Good + Damaged + Missing MUST = Dispatched, or BLOCKED. Expiry is copied from source batch, not typed again.<br>
+<b>5. Rainfall + Harvest:</b> Rainfall logged daily in Palapye, Harvest logged per farmer. Yield = Harvest ÷ Hectares.</p></div>
 
 <div class="grid">
-<div class="stat"><span>Seed In Stock (Demo)</span><div>4,850 kg</div></div>
-<div class="stat" style="background:#CA8A04"><span>Fertilizer In Stock</span><div>2,300 kg</div></div>
-<div class="stat" style="background:#991B1B"><span>Rainfall This Season — Palapye</span><div>312 mm</div></div>
+<div class="stat"><span>Seed In Stock — Opening (Demo)</span><div>4,960 kg</div><span style="font-size:13px;opacity:.85">Maize 3,430 kg + Sorghum 1,530 kg, all locations</span></div>
+<div class="stat" style="background:#CA8A04"><span>Fertilizer In Stock — Opening</span><div>2,300 kg</div><span style="font-size:13px;opacity:.85">Fertilizer NPK: Ministry 2,000 kg + Palapye 300 kg</span></div>
+<div class="stat" style="background:#991B1B"><span>Rainfall Season To Date — Palapye</span><div>12.0 mm</div><span style="font-size:13px;opacity:.85">Season 1 Sep – 31 Mar, per station, never added together</span></div>
 </div>
 
-<div class="card"><h2><span class="num">1</span> Seeds + Fertilizer — Live Issue <span class="badge">CORE</span></h2>
-<p><b>Live Issue = for 1 farmer, for 1 input, right now.</b> Officer issues 10kg Maize Seed to Farmer F-1023 in Palapye → Stock drops instantly.</p>
-<p class="big">Example: 50kg Maize Seed → Farmer plants 2ha in Palapye → Harvests 1,800kg = 900kg/ha ✅</p>
-<p>Duplicate Farmer ID / Omang BLOCKED. Expired seed cannot be issued — FEFO alert if ≤30 days to expiry.</p></div>
+<div class="card"><h2><span class="num">1</span> Seeds + Fertilizer — Request → Approve → Dispatch → Receive <span class="badge">CORE</span></h2>
+<p><b>One farmer, one input, one batch, fully traced.</b> Farmer F-1023 requests 10kg Maize Seed → Palapye District approves → District dispatches Batch B-MZ-1 → Farmer receives Good 10 + Damaged 0 + Missing 0 = 10 → Stock drops instantly.</p>
+<p class="big">Example: Farmer plants 2ha in Palapye, Seed Used 20kg, Batch B-MZ-1 → Harvest ÷ 2ha = Yield kg/ha</p>
+<p><b>BLOCKED in the system:</b> Expired batch cannot dispatch or be received. Batch already used. Batch not found at supplier. Qty exceeds Remaining. Good + Damaged + Missing ≠ Dispatched. No batch = no dispatch.</p></div>
 
 <div class="card"><h2><span class="num">2</span> Rainfall — Daily, Palapye</h2>
-<p>Extension Officer logs rainfall daily: Date locked to Today, mm, Station e.g. Palapye Central. System totals This Week / Month / Season vs Last Season.</p>
-<p><b>Ministry sees live:</b> Palapye 12mm, Mahalapye 0mm — and can trigger drought response in 14 days with no rain, not 3 months later.</p></div>
+<p>Extension Officer / District logs rainfall daily: Date locked to Today, mm (0.0 allowed), Station e.g. Palapye Central, Lotsane, Palapye West. One station, one date, one entry — duplicate BLOCKED.</p>
+<p><b>Season:</b> 1 Sep to 31 Mar, resets next 1 Sep. Monthly Sep–Mar per station, Off-Season Apr–Aug shown separately, excluded from season. Missing day = —, logged zero = 0.0.</p>
+<p><b>Correction:</b> No editing yesterday. Correction must be requested with a reason, and Authorizing Officer must authorize it. Original value is preserved in Audit.</p></div>
 
 <div class="card"><h2><span class="num">3</span> Planting + Harvest — Did Subsidy Work in Palapye?</h2>
-<p>Planting: Crop, Hectares, Date, Seed Used. Harvest: Kg harvested, Date.</p>
-<p><b>Formula:</b> Yield per Hectare = Harvest ÷ Hectares. If Yield = 0 but seed was taken, row flags RED in Audit.</p>
-<p>This is how Ministry proves ISPAAD / subsidy worked in Palapye — with numbers, not stories.</p></div>
+<p>Planting: Farmer, Crop, Hectares, Seed Used (kg), Date Planted auto, Expected Harvest date required. Seed is taken from that farmer's stock, by Batch. Harvest: Kg harvested, Date Harvested auto, or Crop Failed (Drought / Pests / Flood / Other).</p>
+<p><b>Who can log it:</b> Farmer (own record only) and Extension Officer (own area only). District / Ministry / Officer view only.</p>
+<p><b>Formula:</b> Yield per Hectare = Harvest ÷ Hectares. Demo planting: F-1023, Maize, 2ha, Seed 20kg, Batch B-MZ-1, Status Growing.</p>
+<p>This is how Ministry proves subsidy worked in Palapye — with numbers, not stories.</p></div>
 
 <div class="card"><h2>🔒 Who Sees What</h2>
-<table><tr><th>Role</th><th>SEES</th><th>Can ISSUE</th><th>Can RECEIVE</th></tr>
+<table><tr><th>Role</th><th>SEES</th><th>Can DISPATCH</th><th>Can RECEIVE</th></tr>
 <tr><td><b>Farmer — Palapye</b></td><td>ONLY own record</td><td>❌ Never</td><td>✅ Only TO self</td></tr>
-<tr><td><b>Extension Officer — Palapye Central</b></td><td>Own Extension Area</td><td>✅ Only Area → Farmer</td><td>✅ Only TO Area</td></tr>
-<tr><td><b>District — Palapye</b></td><td>Palapye + All Areas</td><td>✅ Only District → Area</td><td>✅ Only TO District</td></tr>
+<tr><td><b>Extension Officer — Palapye Central</b></td><td>Own Extension Area</td><td>❌ Never</td><td>✅ Only TO own Area</td></tr>
+<tr><td><b>District — Palapye</b></td><td>Palapye only</td><td>✅ Only District Store → Farmer / Area</td><td>✅ Only TO District Store</td></tr>
 <tr><td><b>Ministry</b></td><td>ALL</td><td>✅ Only Ministry → District</td><td>❌ Never</td></tr>
-</table></div>
+<tr><td><b>Authorizing Officer</b></td><td>ALL stock / requests / dispatches, filtered Audit (own + Authorized / Authorization / BLOCKED)</td><td>❌ Never — authorizes only</td><td>❌ Never</td></tr>
+</table>
+<p class="small"><b>Staff rule:</b> Ministry manages Authorizing Officers ONLY. District manages ONLY Palapye district staff. Deactivated staff keep history — name and past records stay. Unused account only can be deleted.</p>
+<p class="small"><b>Audit:</b> Who, When, What. Ministry sees full audit. District sees Palapye audit, including Ministry / Officer actions on Palapye requests. Extension / Farmer see only their own audit entries. Every BLOCKED is logged.</p></div>
 
 <div class="card" id="demo"><h2>🔑 Try It Live — Demo Logins — Palapye</h2>
 <table><tr><th>Role</th><th>Username</th><th>Password</th><th>Try This</th></tr>
-<tr><td>Ministry</td><td>ministry</td><td>min123</td><td>Dispatch APPROVED requests only</td></tr>
-<tr><td>District Palapye</td><td>district@palapye</td><td>dist123</td><td>Approve farmer requests, Issue to farmers</td></tr>
-<tr><td>Extension Officer — Palapye Central</td><td>ext1</td><td>ext123</td><td>Log Rainfall, Log Planting / Harvest</td></tr>
-<tr><td>Farmer — Palapye</td><td>farmer1</td><td>farm123</td><td>Request inputs, Confirm Receive</td></tr>
-<tr><td>Authorizing Officer</td><td>officer1</td><td>off123</td><td>Approve Ministry → District requests</td></tr>
+<tr><td>Ministry</td><td>ministry</td><td>min123</td><td>Dispatch AUTHORIZED District → Ministry requests only, Add Stock</td></tr>
+<tr><td>District Palapye</td><td>district@palapye</td><td>dist123</td><td>Approve farmer requests, Dispatch to farmers, Add stations, Add Staff</td></tr>
+<tr><td>Extension Officer — Palapye Central</td><td>ext1</td><td>ext123</td><td>Log Rainfall, Log Planting / Harvest — own area only</td></tr>
+<tr><td>Farmer — Palapye</td><td>farmer1</td><td>farm123</td><td>Request inputs, Confirm Receive, Log Planting / Harvest — own record only</td></tr>
+<tr><td>Authorizing Officer</td><td>officer1</td><td>off123</td><td>Authorize District → Ministry requests, Authorize rainfall corrections</td></tr>
 </table>
 <p style="text-align:center;margin-top:16px"><a href="index.html" style="display:inline-block;background:#14532D;color:#fff;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none">Open System →</a></p>
-<p class="small" style="text-align:center"><b>Best demo:</b> Farmer → Request 10kg Maize → Palapye District → Approve → District → Dispatch → Farmer → Receive Good 10 = 10 → Officer → Log Rainfall 12mm in Palapye → Officer → Log Harvest 1,800kg → See Yield 900kg/ha</p></div>
+<p class="small" style="text-align:center"><b>Best demo:</b> Farmer → Request 10kg Maize → District → Approve → District → Dispatch Batch B-MZ-1 → Farmer → Receive Good 10 + Damaged 0 + Missing 0 = 10 → Extension → Log Rainfall in Palapye → Extension → Log Planting / Harvest → See Yield kg/ha → District → Audit</p>
+<p class="small" style="text-align:center"><b>Expiry demo:</b> Ministry → Add Stock → Batch <b>B-EXP-1</b>, Expiry <b>2020-01-01</b> → Then try Dispatch B-EXP-1 → BLOCKED: expired. District → Audit → BLOCKED is logged. Note: B-EXP-1 is not in opening stock, you must add it first.</p></div>
 
 <div class="card"><h2>🚀 Ready for LIVE</h2>
 <p><b>Ask:</b> Approve V1.0 for Ministry pilot → Palapye District + Palapye Central Extension Area → Then roll out nationally.</p></div>
